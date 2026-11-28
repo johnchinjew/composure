@@ -10,8 +10,9 @@ An uncompromisingly simple notepad: [Composure](https://composure.space/).
 
 ## Development
 
-```
-python3 -m http.server
+```sh
+npm install
+npm run dev
 ```
 
 ---

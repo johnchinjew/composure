@@ -1,3 +1,8 @@
+import { registerSW } from 'virtual:pwa-register';
+
+import '@fontsource/courier-prime/latin-400.css';
+import './styles.css';
+
 const KEYCODE_TAB = 9;
 const STORAGE_KEY = "composure_text";
 
@@ -7,6 +12,15 @@ window.addEventListener("DOMContentLoaded", onDOMContentLoaded);
 window.addEventListener("storage", onStorage);
 $editor.addEventListener("keydown", onKeydown);
 $editor.addEventListener("input", onInput);
+
+const updateSW = registerSW({
+  async onNeedRefresh() {
+    if (window.confirm('A new version of Composure is available. Update now?')) {
+      saveText($editor, window.localStorage);
+      await updateSW();
+    }
+  },
+});
 
 function onDOMContentLoaded(event) {
   loadText($editor, window.localStorage);
