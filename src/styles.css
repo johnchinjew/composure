@@ -15,7 +15,7 @@ body {
   height: 100vh;
   line-height: 1.65;
   outline: none;
-  padding: 24px calc(0.5 * (100vw - 866px));
+  padding: 16px calc(0.5 * (100vw - 858px));
   resize: none;
   width: 100%;
 }
@@ -29,6 +29,6 @@ body {
 
 @media screen and (max-width: 890px) {
   #editor {
-    padding: 24px 12px;
+    padding: 16px;
   }
 }
